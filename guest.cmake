@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Static x86-64 ELF for the kernel Linux personality.
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(CMAKE_C_COMPILER zig cc -target x86_64-linux-musl)
+set(CMAKE_CXX_COMPILER zig c++ -target x86_64-linux-musl)
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-static")
+find_program(CMAKE_AR llvm-ar REQUIRED)
+find_program(CMAKE_RANLIB llvm-ranlib REQUIRED)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+execute_process(COMMAND zig env OUTPUT_VARIABLE environment)
+string(REGEX MATCH "lib_dir = \"([^\"]+)\"" line "${environment}")
+set(ICONV_INCLUDE_DIR "${CMAKE_MATCH_1}/libc/include/generic-musl" CACHE PATH "" FORCE)

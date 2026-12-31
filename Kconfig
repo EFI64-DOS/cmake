@@ -1,0 +1,6 @@
+config GUEST_CMAKE
+    bool "CMake for x86-64 Linux ELF compatibility (experimental)"
+    select MAKE
+    help
+      Include the locally staged static CMake and Modules directory.
+      Build it with cmake/build.sh before creating the direct disk.
